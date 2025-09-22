@@ -1,0 +1,55 @@
+
+
+
+
+
+
+
+
+
+          <!-- Main Header -->
+
+          <!-- Left side column. contains the logo and sidebar -->
+
+
+          <!-- Content Wrapper. Contains page content -->
+          <div class="content-wrapper">
+            <!-- Content Header (Page header) -->
+
+
+            <!-- Main content -->
+            <section class="content container-fluid">
+              <div class="chart-box over-hidden">
+                <h4 class="m-bot-2">Courbes des performances par indicateur</h4>
+
+
+                <!-- chart-indicateur.component.html -->
+                <div class="text-center">
+                  <apx-chart
+                    #chart
+                    [series]="chartOptions.series"
+                    [chart]="chartOptions.chart"
+                    [xaxis]="chartOptions.xaxis"
+                    [title]="chartOptions.title">
+                  </apx-chart>
+                </div>
+
+
+
+
+
+
+
+
+              </div>
+
+
+
+            </section>
+            <!-- content -->
+          </div>
+          <!-- content-wrapper -->
+
+          <!-- Main Footer -->
+
+

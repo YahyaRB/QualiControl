@@ -1,0 +1,113 @@
+<header class="main-header dark-bg">
+  <!-- Logo -->
+  <a routerLink="/Acceuil" class="logo dark-bg">
+    <span class="logo-icon">
+      <img src="assets/img/logos/logo-icon.png" width="30" height="20" alt="Test Logo" />
+    </span>
+    <span class="logo-icon">
+      <img src="assets/img/logos/RB-LOGOs-1.png" width="100" height="40" alt="Test Logo" />
+    </span>
+  </a>
+
+  <!-- Header Navbar -->
+  <nav class="navbar navbar-static-top" role="navigation">
+    <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button">
+      <span class="sr-only">Toggle navigation</span>
+    </a>
+
+    <!-- Navbar Right Menu -->
+    <div class="navbar-custom-menu">
+      <ul class="nav navbar-nav">
+
+        <!-- Debug Info (temporaire) -->
+        <li *ngIf="!isUserDataReady" class="navbar-text" style="color: orange; margin-right: 10px;">
+          <small>Chargement...</small>
+        </li>
+
+        <!-- User Account Menu -->
+        <li class="dropdown user user-menu" *ngIf="isUserDataReady">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+            <img src="assets/img/User.png" class="user-image" alt="User Image">
+            <span class="hidden-xs">{{ displayName | uppercase }}</span>
+          </a>
+
+          <ul class="dropdown-menu">
+            <li class="user-header">
+              <div class="pull-left user-img">
+                <img src="assets/img/11539820.png" class="img-responsive" alt="User">
+              </div>
+              <p class="text-center mb-0">
+                {{ displayName | uppercase }}<br>
+                <small class="d-block text-muted">{{ primaryRole }}</small>
+                <small class="d-block text-muted" *ngIf="userEmail">{{ userEmail }}</small>
+              </p>
+            </li>
+
+            <li>
+              <a>
+                <i class="icon-profile-male"></i> Mon profil
+              </a>
+            </li>
+
+
+
+            <li role="separator" class="divider" *ngIf="userRoles.length > 1"></li>
+
+            <li>
+              <a>
+                <i class="icon-gears"></i> Paramètres du compte
+              </a>
+            </li>
+
+
+            <li role="separator" class="divider"></li>
+
+            <li>
+              <a type="button" (click)="logout()">
+                <i class="fa fa-power-off"></i> Déconnexion
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- Fallback si pas de données utilisateur -->
+        <li class="dropdown user user-menu" *ngIf="!isUserDataReady">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+            <img src="assets/img/User.png" class="user-image" alt="User Image">
+            <span class="hidden-xs">UTILISATEUR</span>
+          </a>
+
+          <ul class="dropdown-menu">
+            <li class="user-header">
+              <div class="pull-left user-img">
+                <img src="assets/img/11539820.png" class="img-responsive" alt="User">
+              </div>
+              <p class="text-center mb-0">
+                Chargement des données...<br>
+                <small class="d-block text-muted">Patientez</small>
+              </p>
+            </li>
+
+            <li>
+              <a (click)="refreshUserInfo()">
+                <i class="fa fa-refresh"></i> Recharger
+              </a>
+            </li>
+
+            <li role="separator" class="divider"></li>
+
+
+
+            <li role="separator" class="divider"></li>
+
+            <li>
+              <a type="button" (click)="logout()">
+                <i class="fa fa-power-off"></i> Déconnexion
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>

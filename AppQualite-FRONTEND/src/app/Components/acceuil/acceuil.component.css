@@ -1,0 +1,27 @@
+#chart {
+    max-width: 650px;
+    margin: 35px auto;
+}
+.chart-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+
+.tag-success {
+  background-color: #28a745;
+  color: white;
+}
+
+.tag-danger {
+  background-color: #dc3545;
+  color: white;
+}
+.fade-in-title {
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

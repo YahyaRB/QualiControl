@@ -1,0 +1,116 @@
+/* You can add global styles to this file, and also import other style files */
+@import "@ng-select/ng-select/themes/default.theme.css";
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.btn-tri-transparent {
+  background: transparent !important;
+  border: none !important;
+  padding: 0; /* Optionnel : supprime l'espace interne */
+}
+
+.btn-tri-transparent i.fa {
+  color: #2167af;
+}
+.chart-box {
+
+  min-height: 550px;
+  max-height: 1900px;   /* ne jamais descendre en dessous */
+  width: 100%;            /* pleine largeur */
+  position: relative;     /* pour les composants enfants comme canvas */
+}
+.pagination-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+/* Structure principale */
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Container principal pour sidebar + contenu */
+.main-container {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Zone de contenu principal */
+.main-content-area {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Pour la page de login */
+.login-content {
+  flex: 1;
+}
+
+/* Footer fixe en bas */
+.main-footer {
+  flex-shrink: 0;
+  margin-top: 0;
+}
+
+/* Si votre content-wrapper est dans le router-outlet */
+.content-wrapper {
+  min-height: 100%;
+}
+
+
+/* --- FIX header modale: titre à gauche, X à droite --- */
+.modal .modal-header,
+.modal-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  text-align: initial !important;  /* annule un éventuel text-align:center */
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Titre (toutes variantes usuelles) */
+.modal-header .modal-title,
+.modal-header h5,
+.modal-header h4,
+.modal-header .title {
+  margin: 0 !important;
+  font-weight: bold;
+  font-size: 16px;
+  flex: 1 1 auto !important;   /* prend l'espace dispo */
+  text-align: left !important; /* force le titre à gauche */
+}
+
+/* Bouton de fermeture (Bootstrap 4: .close, Bootstrap 5: .btn-close) */
+.modal-header .close,
+.modal-header .btn-close {
+  margin-left: auto !important;   /* pousse complètement à droite */
+  float: none !important;         /* annule pull-right/float */
+  position: static !important;    /* annule position:absolute */
+  line-height: 1;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  opacity: 1;                     /* évite le fade par défaut de .close */
+}
+/* Sur le conteneur principal (body ou wrapper) */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Le contenu principal doit prendre tout l'espace disponible */
+.main-content {
+  flex: 1;
+}
+
+/* Le footer reste en bas */
+.footer {
+  margin-top: auto;
+}

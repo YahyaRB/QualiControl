@@ -1,0 +1,23 @@
+
+<div class="modal-dialog modal-dialog-centered">
+  <div class="modal-content bg-facebook">
+    <div class="modal-header">
+      <h5 class="modal-title">Suppression</h5>
+      <button type="button" class="close" data-dismiss="modal" aria-label="Fermer" #closebutton>
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <form name="form" (ngSubmit)="onDelete()">
+      <div class="modal-body fs-6 text-white">
+
+        Voulez vous supprimer l'indicateur' :
+        <strong *ngIf="indicateur!=null">{{indicateur.libelle}} ?</strong>
+      </div>
+      <div class="modal-footer">
+        <button *ngIf="hasRoleGroup(ROLES_ADMIN_QUALITE)" type="submit" class="btn btn-danger" >Supprimer</button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+
+      </div>
+    </form>
+  </div>
+</div>

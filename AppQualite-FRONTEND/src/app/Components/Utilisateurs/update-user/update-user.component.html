@@ -1,0 +1,123 @@
+<div class="modal-dialog" role="document">
+  <div class="modal-content">
+    <form [formGroup]="myFormUpdate" (ngSubmit)="onUpdateUser()">
+      <div class="modal-header">
+        <h5 class="modal-title">Modifier un utilisateur</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Fermer" #closebutton>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+
+   <!--     <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Matricule</label>
+          <div class="col-sm-9">
+            <input type="text" class="form-control" formControlName="matricule">
+          </div>
+        </div>-->
+
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Nom</label>
+          <div class="col-sm-9">
+            <input type="text" class="form-control" formControlName="nom">
+          </div>
+        </div>
+
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Prénom</label>
+          <div class="col-sm-9">
+            <input type="text" class="form-control" formControlName="prenom">
+          </div>
+        </div>
+
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Username</label>
+          <div class="col-sm-9">
+            <input type="text" class="form-control" placeholder="Entrez le nom d'utilisateur"
+                   formControlName="username" autocomplete="off"
+                   id="username" name="username" required>
+          </div>
+        </div>
+
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Email</label>
+          <div class="col-sm-9">
+            <input type="email" class="form-control" formControlName="email">
+          </div>
+        </div>
+
+<!--        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Mot de passe</label>
+          <div class="col-sm-9">
+            <input type="password" class="form-control" formControlName="password">
+          </div>
+        </div>-->
+  <!--      <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Confirmation</label>
+
+          <div class="col-sm-9">
+            <input type="password" class="form-control"
+                   autocomplete="new-password" formControlName="confirmpassword">
+
+            &lt;!&ndash; ✅ Le message d’erreur est maintenant juste sous le champ &ndash;&gt;
+            <div *ngIf="myFormUpdate.get('confirmpassword')?.errors?.['passwordMismatch'] && myFormUpdate.get('confirmpassword')?.touched"
+                 class="text-danger mt-1">
+              Les mots de passe ne correspondent pas.
+            </div>
+          </div>
+        </div>-->
+
+
+        <!-- ✅ Services avec ng-select -->
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Service</label>
+          <div class="col-sm-9">
+            <ng-select class="w-100" placeholder="Selectionnez un service" formControlName="service"
+                       name="service">
+              <ng-option *ngFor="let service of listeServices" [value]="service.id" (change)="onMaterialGroupChange($event)">
+                {{service.libelle}}</ng-option>
+            </ng-select>
+          </div>
+        </div>
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Roles</label>
+          <div class="col-sm-9">
+            <ng-select class="w-100 white-bg" placeholder="Selectionnez un role" [multiple]="true" formControlName="listeRoles"
+                       name="selectName">
+              <ng-option *ngFor="let role of listeRoles" [value]="role.id" (change)="onMaterialGroupChange($event)">
+                {{role.name}}</ng-option>
+            </ng-select>
+          </div>
+        </div>
+
+        <!-- ✅ Statut avec radio buttons -->
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Statut</label>
+          <div class="col-sm-9">
+            <div class="form-inline">
+              <div class="form-check mr-3">
+                <input class="form-check-input" type="radio" formControlName="session" value="Actif" id="statutActif">&nbsp;
+                <label class="form-check-label" for="statutActif"> Actif</label>
+                &nbsp;
+                <input class="form-check-input" type="radio" formControlName="session" value="Inactif" id="statutInactif">&nbsp;
+                <label class="form-check-label ms-2" for="statutInactif">Inactif</label>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+
+
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-success" [disabled]="myFormUpdate.invalid">Modifier</button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<div class="wrapper">
+  <!-- Navbar en haut -->
+  <app-navbar></app-navbar>
+
+  <!-- Container principal avec sidebar + contenu -->
+  <div class="main-container" *ngIf="!isLoginRoute()">
+    <!-- Sidebar -->
+    <app-sidebar></app-sidebar>
+
+    <!-- Zone de contenu principal -->
+    <div class="main-content-area">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+
+  <!-- Contenu pour page login (sans sidebar) -->
+  <div class="login-content" *ngIf="isLoginRoute()">
+    <router-outlet></router-outlet>
+  </div>
+
+  <!-- Footer -->
+  <app-footer *ngIf="!isLoginRoute()"></app-footer>
+</div>

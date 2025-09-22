@@ -1,0 +1,124 @@
+<div class="modal-dialog" role="document">
+  <div class="modal-content">
+    <form [formGroup]="myFormAdd" (ngSubmit)="onAddDetail()">
+      <div class="modal-header">
+        <h5 class="modal-title">Ajouter un detail d'indicateur</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Fermer" #closebutton>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Service</label>
+          <div class="col-sm-9">
+            <ng-select class="w-100" placeholder="Selectionnez un service" formControlName="service"
+                       (change)="onValueChangeService($event)" name="service">
+              <ng-option *ngFor="let service of getFiltredServices()" [value]="service"  >
+                {{service.libelle}}</ng-option>
+            </ng-select>
+          </div>
+        </div>
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Libelle Indicateur</label>
+          <div class="col-sm-9">
+            <ng-select class="w-100" placeholder="Selectionnez un indicateur" formControlName="indicateur" (change)="onMaterialGroupChange($event)"
+                       name="indicateur">
+              <ng-option *ngFor="let indicateur of listeIndicateurs" [value]="indicateur">
+                {{indicateur.libelle}}</ng-option>
+            </ng-select>
+          </div>
+        </div>
+        <!-- <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Date</label>
+          <div class="col-sm-9">
+            <input type="month" class="form-control" placeholder="Entrez la date"
+                   formControlName="dateDetail" autocomplete="off"
+                   id="dateDetail" name="date" max="{{dateToday | date:'yyyy-MM'}}" >
+
+          </div>
+        </div> -->
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Année</label>
+          <div class="col-sm-9">
+            <ng-select class="w-100" formControlName="annee"
+            >
+              <ng-option *ngFor="let year of availableYears" [value]="year">{{ year }}</ng-option>
+            </ng-select>
+          </div>
+        </div>
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Periode</label>
+          <div class="col-sm-9">
+
+        <input *ngIf="!myFormAdd.get('indicateur')?.value" type="month" class="form-control"
+              formControlName="dateDetail" max="{{ dateToday | date:'yyyy-MM' }}" />
+
+              <input *ngIf="myFormAdd.get('indicateur')?.value?.periodicite === 'Mensuel'"
+                  type="month"
+                  class="form-control"
+                  formControlName="dateDetail"
+                  max="{{ dateToday | date:'yyyy-MM' }}"
+              />
+
+
+            <ng-select *ngIf="myFormAdd.get('indicateur')?.value?.periodicite === 'Trimestriel'"
+                      [items]="[
+                        { label: 'Janvier - Mars', value: 'Q1-' + myFormAdd.get('annee')?.value },
+                        { label: 'Avril - Juin', value: 'Q2-' + myFormAdd.get('annee')?.value },
+                        { label: 'Juillet - Septembre', value: 'Q3-' + myFormAdd.get('annee')?.value },
+                        { label: 'Octobre - Décembre', value: 'Q4-' + myFormAdd.get('annee')?.value }
+                      ]"
+                      bindLabel="label"
+                      bindValue="value"
+                      class="w-100"
+                      placeholder="Sélectionnez un trimestre"
+                      formControlName="dateDetail">
+            </ng-select>
+
+
+            <ng-select *ngIf="myFormAdd.get('indicateur')?.value?.periodicite === 'Semestriel'"
+                                  [items]="[
+                                    { label: 'Janvier - Juin', value: 'S1-' + myFormAdd.get('annee')?.value },
+                                    { label: 'Juillet - Décembre', value: 'S2-' + myFormAdd.get('annee')?.value }
+                                  ]"
+                                  bindLabel="label"
+                                  bindValue="value"
+                                  class="w-100"
+                                  placeholder="Sélectionnez un semestre"
+                                  formControlName="dateDetail">
+            </ng-select>
+
+
+            <ng-select *ngIf="myFormAdd.get('indicateur')?.value?.periodicite === 'Annuelle'"
+                      [items]="availableYears"
+                      class="w-100"
+                      placeholder="Sélectionnez une année"
+                      formControlName="dateDetail">
+            </ng-select>
+          </div>
+        </div>
+
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Valeur Indicateur</label>
+          <div class="col-sm-9">
+            <input type="number" class="form-control" formControlName="valeur">
+          </div>
+        </div>
+
+         <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Donneés de Calcule</label>
+          <div class="col-sm-9">
+            <textarea class="form-control" rows="3" formControlName="donneesCalcule"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-success" [disabled]="myFormAdd.invalid">Ajouter</button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+      </div>
+    </form>
+  </div>
+</div>

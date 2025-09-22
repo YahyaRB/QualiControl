@@ -1,0 +1,402 @@
+<!-- <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 1200px;">
+  <div class="modal-content border-0 fade-in">
+ 
+    <div class="modal-header">
+       
+      <h5 class="modal-title">
+         
+         <button type="button" data-dismiss="modal" aria-label="Fermer" style="border: none; background-color: white;"><i class="bi bi-x-lg"></i></button>
+        Journal #{{journalSelected?.id}}
+      </h5>
+      
+    </div>
+
+   
+    <div class="modal-body">
+   
+      <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+          <div class="info-card h-100">
+            <h6 class="section-header">
+              <i class="bi bi-info-circle me-2"></i>
+              Informations générales
+            </h6>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="info-item">
+                  <div class="info-label">
+                    <i class="bi bi-hash"></i>
+                    Numéro d'action
+                  </div>
+                  <div class="info-value">{{journalSelected?.actionNumber || '-'}}</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="info-item">
+                  <div class="info-label">
+                    <i class="bi bi-building"></i>
+                    Service
+                  </div>
+                  <div class="info-value">{{journalSelected?.serviceLibelle || '-'}}</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="info-item">
+                  <div class="info-label">
+                    <i class="bi bi-arrow-right-circle"></i>
+                    Source
+                  </div>
+                  <div class="info-value">{{journalSelected?.source || '-'}}</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="info-item">
+                  <div class="info-label">
+                    <i class="bi bi-calendar-event"></i>
+                    Date détection
+                  </div>
+                  <div class="info-value">{{ journalSelected?.detectionDate | date:'dd/MM/yyyy'}}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="info-card h-100">
+            <h6 class="section-header">
+              <i class="bi bi-calendar3 me-2"></i>
+              Calendrier
+            </h6>
+            <div class="date-vertical">
+              <div class="date-item-compact date-planned">
+                <div class="info-label">
+                  <i class="bi bi-calendar-plus"></i>
+                  Prévue le
+                </div>
+                <div class="info-value">{{journalSelected?.plannedDate | date:'dd/MM/yyyy'}}</div>
+              </div>
+              <div class="date-item-compact date-start">
+                <div class="info-label">
+                  <i class="bi bi-play-circle"></i>
+                  Début le
+                </div>
+                <div class="info-value">{{journalSelected?.startDate | date:'dd/MM/yyyy'}}</div>
+              </div>
+              <div class="date-item-compact date-end">
+                <div class="info-label">
+                  <i class="bi bi-stop-circle"></i>
+                  Fin le
+                </div>
+                <div class="info-value">{{journalSelected?.endDate | date:'dd/MM/yyyy'}}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    
+      <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+          <div class="info-card h-100">
+            <h6 class="section-header">
+              <i class="bi bi-chat-square-text me-2"></i>
+              Description
+            </h6>
+            <div class="description-box">
+              {{journalSelected?.description || 'Aucune description'}}
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="info-card h-100">
+            <h6 class="section-header">
+              <i class="bi bi-exclamation-triangle me-2"></i>
+              Cause
+            </h6>
+            <div class="cause-box">
+              {{journalSelected?.cause || '-'}}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="info-card h-100">
+            <h6 class="section-header">
+              <i class="bi bi-gear me-2"></i>
+              Actions
+            </h6>
+            <div class="info-item mb-3">
+              <div class="info-label">
+                <i class="bi bi-check-circle"></i>
+                Actions réalisées
+              </div>
+              <div class="actions-box">
+                {{journalSelected?.actions || '-'}}
+              </div>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="info-item">
+                  <div class="info-label">
+                    <i class="bi bi-person-badge"></i>
+                    Responsable
+                  </div>
+                  <div class="info-value">{{journalSelected?.responsible || '-'}}</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="info-item">
+                  <div class="info-label">
+                    <i class="bi bi-graph-up"></i>
+                    Efficacité
+                  </div>
+                  <div class="status-badge" [ngClass]="getEffectivenessClass(journalSelected?.effective)">
+                    <i class="bi" [ngClass]="getEffectivenessIcon(journalSelected?.effective)"></i>
+                    {{journalSelected?.effective || '-'}}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="info-card h-100" style="width: 300px;">
+            <h6 class="section-header">
+              <i class="bi bi-flag me-2"></i>
+              Statuts
+            </h6>
+            <div class="info-item">
+              <div class="info-label">
+                <i class="bi bi-plus-circle"></i>
+                Nouvelle action
+              </div>
+              <div class="info-value">{{journalSelected?.triggeredAction || '-'}}</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">
+                <i class="bi bi-shield-exclamation"></i>
+                Modif. risques
+              </div>
+              <div class="info-value">{{journalSelected?.riskChange || '-'}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-dismiss="modal">
+        <i class="bi bi-x-lg me-2"></i>Fermer
+      </button>
+    </div>
+  </div>
+</div> -->
+
+<!-- component.html -->
+<div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+  <div class="modal-content border-0 fade-in">
+    <!-- En-tête moderne -->
+    <div class="modal-header">
+      <h4 class="modal-title">
+        <i class="bi bi-journal-text me-3"></i>
+        Journal d'Amélioration #{{journalSelected?.id}}
+      </h4>
+      <button type="button" class="btn-close-custom" data-dismiss="modal" aria-label="Fermer">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <!-- Corps principal -->
+    <div class="modal-body">
+      <!-- Section principale - Information générale en pleine largeur -->
+      <div class="main-info-grid mb-4">
+        <div class="info-card-large">
+          <div class="card-header">
+            <i class="bi bi-info-circle-fill me-2"></i>
+            <span>Informations Générales</span>
+          </div>
+          <div class="info-grid">
+            <div class="info-item-large">
+              <div class="info-label-large">
+                <i class="bi bi-hash"></i>
+                Numéro d'Action
+              </div>
+              <div class="info-value-large">{{journalSelected?.actionNumber || 'Non spécifié'}}</div>
+            </div>
+            <div class="info-item-large">
+              <div class="info-label-large">
+                <i class="bi bi-building"></i>
+                Service
+              </div>
+              <div class="info-value-large">{{journalSelected?.serviceLibelle || 'Non spécifié'}}</div>
+            </div>
+            <div class="info-item-large">
+              <div class="info-label-large">
+                <i class="bi bi-arrow-right-circle"></i>
+                Source de la non-conformité
+              </div>
+              <div class="info-value-large">{{journalSelected?.source || 'Non spécifié'}}</div>
+            </div>
+            <div class="info-item-large">
+              <div class="info-label-large">
+                <i class="bi bi-calendar-event"></i>
+                Date de Détection
+              </div>
+              <div class="info-value-large">{{ journalSelected?.detectionDate | date:'dd/MM/yyyy' }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Description et Cause -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-6">
+          <div class="info-card-large h-100">
+            <div class="card-header">
+              <i class="bi bi-chat-square-text-fill me-2"></i>
+              <span>
+                 Description de la non-conformité 
+Ou recommandation
+
+              </span>
+            </div>
+            <div class="content-box-large">
+              {{journalSelected?.description || 'Aucune description disponible'}}
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="info-card-large h-100">
+            <div class="card-header">
+              <i class="bi bi-exclamation-triangle-fill me-2"></i>
+              <span>
+                Cause/Conséquences
+
+              </span>
+            </div>
+            <div class="content-box-large">
+              {{journalSelected?.cause || 'Cause non identifiée'}}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Actions et Calendrier -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-8">
+          <div class="info-card-large h-100">
+            <div class="card-header">
+              <i class="bi bi-gear-fill me-2"></i>
+              <span>
+                Actions (curative, corrective et par rapport aux NC similaires)
+
+              </span>
+            </div>
+            <div class="content-box-large mb-3">
+              {{journalSelected?.actions || 'Aucune action spécifiée'}}
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="info-item-large">
+                  <div class="info-label-large">
+                    <i class="bi bi-person-badge-fill"></i>
+                    Responsable
+                  </div>
+                  <div class="info-value-large">{{journalSelected?.responsible || 'Non assigné'}}</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="info-item-large">
+                  <div class="info-label-large">
+                    <i class="bi bi-graph-up-arrow"></i>
+                    Action Efficace (Oui/Non)
+                  </div>
+                  <!-- <div class="status-badge-large" [ngClass]="getEffectivenessClass(journalSelected?.effective)">
+                    <i class="bi" [ngClass]="getEffectivenessIcon(journalSelected?.effective)"></i>
+                    {{journalSelected?.effective || 'Non évalué'}}
+                  </div> -->
+                  <div class="info-value-large" >{{journalSelected?.effective || 'Non évalué'}} </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="info-card-large h-100">
+            <div class="card-header">
+              <i class="bi bi-calendar3 me-2"></i>
+              <span>Planning</span>
+            </div>
+            <div class="date-list">
+              <div class="date-item-large planned">
+                <div class="date-icon">
+                  <i class="bi bi-calendar-plus-fill"></i>
+                </div>
+                <div class="date-content">
+                  <div class="date-label">Date Prévue</div>
+                  <div class="date-value">{{journalSelected?.plannedDate | date:'dd/MM/yyyy' }}</div>
+                </div>
+              </div>
+              <div class="date-item-large start">
+                <div class="date-icon">
+                  <i class="bi bi-play-circle-fill"></i>
+                </div>
+                <div class="date-content">
+                  <div class="date-label">Date de Début</div>
+                  <div class="date-value">{{journalSelected?.startDate | date:'dd/MM/yyyy' }}</div>
+                </div>
+              </div>
+              <div class="date-item-large end">
+                <div class="date-icon">
+                  <i class="bi bi-check-circle-fill"></i>
+                </div>
+                <div class="date-content">
+                  <div class="date-label">Date de Fin</div>
+                  <div class="date-value">{{journalSelected?.endDate | date:'dd/MM/yyyy' }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Statuts -->
+      <div class="info-card-large">
+        <div class="card-header">
+          <i class="bi bi-flag-fill me-2"></i>
+          <span>Statut et Suivi</span>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="info-item-large">
+              <div class="info-label-large">
+                <i class="bi bi-plus-circle-fill"></i>
+                Nouvelle Action Requise
+              </div>
+              <div class="info-value-large">{{journalSelected?.triggeredAction || 'Non défini'}}</div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="info-item-large">
+              <div class="info-label-large">
+                <i class="bi bi-shield-exclamation"></i>
+                Nécessitée de modifier les risques
+              </div>
+              <div class="info-value-large">{{journalSelected?.riskChange || 'Non évalué'}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pied de page -->
+    <div class="modal-footer">
+      <button type="button" class="btn-close-large" data-dismiss="modal">
+        <i class="bi bi-x-circle-fill me-2"></i>
+        Fermer
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,113 @@
+<div class="modal-dialog modal-lg" role="document">
+  <div class="modal-content">
+    <form [formGroup]="myFormAdd" (ngSubmit)="onAddValeur()">
+      <div class="modal-header">
+        <h5 class="modal-title">Ajouter un journal d'amelioration</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Fermer" #closebutton>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="form-group col-md-6">
+              <label>Année</label>
+              <ng-select class="w-100" formControlName="year" id="annee" name="annee" (change)="onSelectionChange()">
+                <ng-option *ngFor="let year of years" [value]="year">{{ year }}</ng-option>
+              </ng-select>
+            </div>
+            <div class="form-group col-md-6">
+              <label>Service</label>
+              <ng-select class="w-100" placeholder="Selectionnez un service" formControlName="serviceLibelle"
+                         (change)="onValueChangeService($event)" name="service">
+                <ng-option *ngFor="let service of services" [value]="service.libelle">
+                  {{ service.libelle }}
+                </ng-option>
+              </ng-select>
+            </div>
+
+            <div class="form-group col-md-6">
+              <label>Source</label>
+              <ng-select class="w-100" placeholder="Selectionnez une source de conformité" formControlName="source"
+                         name="source" (change)="onSelectionChange()">
+                <ng-option *ngFor="let source of allNonConformitySource" [value]="source">{{ source }}</ng-option>
+              </ng-select>
+            </div>
+            <div class="form-group col-md-6">
+              <label>Date de détection</label>
+              <input type="date" class="form-control" formControlName="detectionDate">
+            </div>
+
+            <div class="form-group col-md-12">
+              <label>Description</label>
+              <input type="text" class="form-control" formControlName="description">
+            </div>
+            <div class="form-group col-md-6">
+              <label>Cause/Conséquences</label>
+              <input type="text" class="form-control" formControlName="cause">
+            </div>
+
+            <div class="form-group col-md-6">
+              <label>Actions</label>
+              <input type="text" class="form-control" formControlName="actions">
+            </div>
+            <div class="form-group col-md-12">
+              <label>Type d'action</label>
+              <ng-select class="w-100" placeholder="Selectionnez une type d'action" formControlName="actionType"
+                         name="actionType" (change)="onSelectionChange()">
+                <ng-option *ngFor="let actionType of allActionTypes" [value]="actionType">{{ actionType }}</ng-option>
+              </ng-select>
+            </div>
+            <div class="form-group col-md-6">
+              <label>Responsable</label>
+              <input type="text" class="form-control" formControlName="responsible">
+            </div>
+
+            <div class="form-group col-md-6">
+              <label>Date prévue</label>
+              <input type="date" class="form-control" formControlName="plannedDate">
+            </div>
+            <div class="form-group col-md-6">
+              <label>Date début</label>
+              <input type="date" class="form-control" formControlName="startDate">
+            </div>
+
+            <div class="form-group col-md-6">
+              <label>Date fin</label>
+              <input type="date" class="form-control" formControlName="endDate">
+            </div>
+            <!-- <div class="form-group col-md-6">
+              <label>Action efficace</label>
+              <input type="text" class="form-control" formControlName="effective">
+            </div> -->
+            
+                    <div class="form-group col-md-6">
+                                  <label>Action efficace</label>
+                                  <ng-select class="w-100" placeholder="Selectionnez si action est efficace" formControlName="effective"
+                                            (change)="onValueChangeService($event)" name="actionEff">
+                                    <ng-option *ngFor="let isEfficace of actionEfficace" [value]="isEfficace">
+                                      {{ isEfficace }}
+                                    </ng-option>
+                                  </ng-select>
+                                </div>
+
+            <div class="form-group col-md-6">
+              <label>Déclenchement</label>
+              <input type="text" class="form-control" formControlName="triggeredAction">
+            </div>
+            <div class="form-group col-md-12">
+              <label>Nécessité de modifier</label>
+              <input type="text" class="form-control" formControlName="riskChange">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-success" [disabled]="myFormAdd.invalid">Ajouter</button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+      </div>
+    </form>
+  </div>
+</div>

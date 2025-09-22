@@ -1,0 +1,119 @@
+<aside class="main-sidebar dark-bg">
+  <section class="sidebar">
+    <div class="user-panel black-bg">
+      <div class="pull-left image">
+        <img src="assets/img/User.png" class="img-circle" alt="User Image">
+      </div>
+      <div class="pull-left info">
+        <p>{{ displayName | uppercase }}</p>
+        <a href="#"><i class="fa fa-circle"></i> Online</a>
+      </div>
+    </div>
+
+    <!-- Sidebar Menu -->
+    <ul class="sidebar-menu" data-widget="tree">
+      <li class="header dark-bg">Menu</li>
+
+      <!-- ACCUEIL -->
+      <li class="treeview" [class.active]="isRouteActive('/Acceuil')">
+        <a (click)="navigateTo('/Acceuil')" style="cursor: pointer;">
+          <i class="fa fa-dashboard"></i>
+          <span>Accueil</span>
+        </a>
+      </li>
+
+      <!-- ADMINISTRATION -->
+      <li class="treeview" *ngIf="hasRole(ROLES_ADMINISTRATION)"
+          [class.active]="isRouteGroupActive(['/Utilisateurs', '/Services', '/Indicateurs'])">
+        <a (click)="toggleAdministrationMenu()" style="cursor: pointer;">
+          <i class="fa fa-desktop"></i>
+          <span>Administration</span>
+          <span class="pull-right-container">
+            <i class="fa fa-angle-left pull-right" [class.fa-angle-down]="administrationMenuOpen"></i>
+          </span>
+        </a>
+        <ul class="treeview-menu" [style.display]="administrationMenuOpen ? 'block' : 'none'">
+          <li *ngIf="hasRoleGroup(ROLES_ADMIN)" [class.active]="isRouteActive('/Utilisateurs')">
+            <a (click)="navigateTo('/Utilisateurs')" style="cursor: pointer;">
+              <i class="fa fa-angle-right"></i> Utilisateurs
+            </a>
+          </li>
+          <li *ngIf="hasRole(ROLES_ADMINISTRATION)" [class.active]="isRouteActive('/Services')">
+            <a (click)="navigateTo('/Services')" style="cursor: pointer;">
+              <i class="fa fa-angle-right"></i> Services
+            </a>
+          </li>
+          <li *ngIf="hasRole(ROLES_ADMINISTRATION)" [class.active]="isRouteActive('/Indicateurs')">
+            <a (click)="navigateTo('/Indicateurs')" style="cursor: pointer;">
+              <i class="fa fa-angle-right"></i> Indicateurs
+            </a>
+          </li>
+          <li *ngIf="hasRole(ROLES_ADMINISTRATION)">
+
+              <a title="Exporter la liste des indicateurs" data-toggle="modal" data-target="#ExportAllModal">
+              <i class="fa fa-angle-right"></i> Exporter Indicateurs
+
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <!-- GESTION D'INDICATEURS -->
+      <li class="treeview" [class.active]="isRouteGroupActive(['/ValeursIndicateur', '/DetailIndicateurs'])">
+        <a (click)="toggleIndicateursMenu()" style="cursor: pointer;">
+          <i class="fa fa-bar-chart"></i>
+          <span>Gestion d'indicateurs</span>
+          <span class="pull-right-container">
+            <i class="fa fa-angle-left pull-right" [class.fa-angle-down]="indicateursMenuOpen"></i>
+          </span>
+        </a>
+        <ul class="treeview-menu" [style.display]="indicateursMenuOpen ? 'block' : 'none'">
+          <li [class.active]="isRouteActive('/ValeursIndicateur')">
+            <a (click)="navigateTo('/ValeursIndicateur')" style="cursor: pointer;">
+              <i class="fa fa-angle-right"></i> Valeurs Indicateurs
+            </a>
+          </li>
+          <li [class.active]="isRouteActive('/DetailIndicateurs')">
+            <a (click)="navigateTo('/DetailIndicateurs')" style="cursor: pointer;">
+              <i class="fa fa-angle-right"></i> Details Indicateurs
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <!-- GESTION DES JOURNAUX -->
+      <li class="treeview" [class.active]="isRouteGroupActive(['/JournauxAmelioration'])">
+        <a (click)="toggleJournauxMenu()" style="cursor: pointer;">
+          <i class="fa fa-newspaper-o" aria-hidden="true"></i>
+          <span>Gestion des journaux</span>
+          <span class="pull-right-container">
+            <i class="fa fa-angle-left pull-right" [class.fa-angle-down]="journauxMenuOpen"></i>
+          </span>
+        </a>
+        <ul class="treeview-menu" [style.display]="journauxMenuOpen ? 'block' : 'none'">
+          <li [class.active]="isRouteActive('/JournauxAmelioration')">
+            <a (click)="navigateTo('/JournauxAmelioration')" style="cursor: pointer;">
+              <i class="fa fa-angle-right"></i> Journaux D'amélioration
+            </a>
+          </li>
+          <li *ngIf="hasRole(ROLES_ADMIN_QUALITE)">
+          <a title="Exporter une liste des journaux" data-toggle="modal" data-target="#ExportAllJourneauxModal">
+              <i class="fa fa-angle-right"></i> Exporter les journaux
+            </a>
+          </li>
+        </ul>
+      </li>
+
+    </ul>
+    <!-- sidebar-menu -->
+  </section>
+</aside>
+
+
+
+<div class="modal fade" id="ExportAllJourneauxModal" tabindex="-1" aria-hidden="true">
+  <app-export-all-journal></app-export-all-journal>
+</div>
+<div class="modal fade" id="ExportAllModal" tabindex="-1" aria-hidden="true">
+  <app-export-all-indicateurs></app-export-all-indicateurs>
+</div>

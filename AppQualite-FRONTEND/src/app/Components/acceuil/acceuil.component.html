@@ -1,0 +1,194 @@
+
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <h1>Dashboard</h1>
+      <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-home"></i> Acceuil</a></li>
+        <li class="active"><i class="fa fa-dashboard"></i> Dashboard</li>
+      </ol>
+    </section>
+
+    <!-- Main content -->
+    <section class="content container-fluid">
+      <div class="row">
+        <div class="col-lg-3 col-xs-6">
+          <div class="media-box">
+            <div class="media-icon pull-left"><i class="icon-bargraph"></i> </div>
+            <div class="media-info">
+              <h5>Total details {{currentYear}}</h5>
+
+              <h3>{{countAllDetailIndicateur}}</h3>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-xs-6">
+          <div class="media-box bg-sea">
+            <div class="media-icon pull-left"><i class="fa fa-tachometer"></i> </div>
+            <div class="media-info">
+              <h5>Indicateurs</h5>
+              <h3>{{countAllIndicateurs}}</h3>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-xs-6">
+          <div class="media-box bg-blue">
+            <div class="media-icon pull-left"><i class="fa fa-sitemap"></i> </div>
+            <div class="media-info">
+              <h5>Services </h5>
+              <h3>{{countAllServices}}</h3>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-xs-6">
+          <div class="media-box bg-green">
+            <div class="media-icon pull-left"><i class="fa fa-pie-chart"></i> </div>
+            <div class="media-info">
+              <h5>Moyenne globale</h5>
+              <h3>{{moyenne}} %</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="chart-box">
+            <div id="chart1">
+                <apx-chart
+                        *ngIf="chartMensuelOptions.series"
+                        [series]="chartMensuelOptions.series"
+                        [chart]="chartMensuelOptions.chart"
+                        [xaxis]="chartMensuelOptions.xaxis"
+                        [yaxis]="chartMensuelOptions.yaxis"
+                        [dataLabels]="chartMensuelOptions.dataLabels"
+                        [fill]="chartMensuelOptions.fill"
+                        [tooltip]="chartMensuelOptions.tooltip"
+                        [theme]="chartMensuelOptions.theme"
+                        [title]="chartMensuelOptions.title">
+                </apx-chart>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+      <div class="row">
+        <div class="col-lg-7">
+          <div class="chart-box">
+            <h4>Moyenne globale par service - 2025</h4>
+            <div class="chart-wrapper">
+              <apx-chart
+                *ngIf="barChartOptions"
+                [series]="barChartOptions.series"
+                [chart]="barChartOptions.chart"
+                [xaxis]="barChartOptions.xaxis"
+                [yaxis]="barChartOptions.yaxis"
+                [dataLabels]="barChartOptions.dataLabels"
+                [plotOptions]="barChartOptions.plotOptions"
+                [annotations]="barChartOptions.annotations"
+                [fill]="barChartOptions.fill"
+                [stroke]="barChartOptions.stroke"
+                [grid]="barChartOptions.grid"
+              >
+              </apx-chart>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="chart-box">
+
+            <apx-chart
+                    *ngIf="chartAnnuelOptions.series"
+                    [series]="chartAnnuelOptions.series"
+                    [chart]="chartAnnuelOptions.chart"
+                    [xaxis]="chartAnnuelOptions.xaxis"
+                    [yaxis]="chartAnnuelOptions.yaxis"
+                    [dataLabels]="chartAnnuelOptions.dataLabels"
+                    [tooltip]="chartAnnuelOptions.tooltip"
+                    [title]="chartAnnuelOptions.title"
+                    [fill]="chartAnnuelOptions.fill"
+                    [plotOptions]="chartAnnuelOptions.plotOptions"
+                    [colors]="chartAnnuelOptions.colors"
+                    [theme]="chartAnnuelOptions.theme">
+            </apx-chart>
+
+          </div>
+        </div>
+        <!-- <div class="col-lg-5">
+          <div class="chart-box">
+            <h4>Moyenne Globale</h4>
+
+              <apx-chart
+                      *ngIf="chartRadialOptions.series"
+                      [series]="chartRadialOptions.series"
+                      [chart]="chartRadialOptions.chart"
+                      [labels]="chartRadialOptions.labels"
+                      [plotOptions]="chartRadialOptions.plotOptions"
+                      [fill]="chartRadialOptions.fill"
+                      [stroke]="chartRadialOptions.stroke">
+              </apx-chart>
+
+          </div>
+        </div> -->
+
+        <div class="col-lg-12">
+          <div class="chart-box">
+            <h4>Derniers détails enregistrés</h4>
+            <div class="table-block">
+              <div class="info-block">
+               <!-- <p>Total paid invoices 5340, unpaid 130. <span class="pull-right"><a href="app/invoice.html">Invoice Summary <i class="fa fa-long-arrow-right"></i></a></span> </p>-->
+              </div>
+              <div class="table-responsive">
+                <table class="table table-responsive">
+                  <thead>
+                  <tr>
+                    <th>Créer par</th>
+                    <th>Date création</th>
+                    <th>Service </th>
+                    <th>Indicateur</th>
+                    <th>Période</th>
+                    <th>Valeur</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                  <tr *ngFor="let post of getFilteredPosts()">
+                    <td class="text-truncate">{{ post?.createdBy || 'Inconnu' }}</td>
+               <td class="text-truncate">{{ post?.createdDate | date: 'dd-MM-yyyy HH:mm' }}</td>
+                    <td class="text-truncate">{{ post?.indicateur.service.libelle}}</td>
+                    <td class="text-truncate">{{ post?.indicateur.libelle}}</td>
+                    <td class="text-truncate">{{ post?.annee +' - '+ post?.mois}}</td>
+                    <td class="text-truncate">
+  <span
+    [ngClass]="{
+      'lable-tag': true,
+      'tag-danger': post?.valeur < 50,
+      'tag-success': post?.valeur >= 50
+    }">
+    {{ post?.valeur }}
+    <ng-container *ngIf="post?.indicateur?.type_calcul === 'Pourcentage'">%</ng-container>
+  </span>
+                    </td>
+
+
+
+
+                  </tr>
+                  </tbody>
+                </table>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+    </section>
+    <!-- content -->
+  </div>
+
+
+
+

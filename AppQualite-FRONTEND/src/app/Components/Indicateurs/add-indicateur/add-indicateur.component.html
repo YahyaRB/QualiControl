@@ -1,0 +1,94 @@
+<div class="modal-dialog" role="document">
+  <div class="modal-content">
+    <form [formGroup]="myFormAdd" (ngSubmit)="onAdd()">
+      <div class="modal-header">
+        <h5 class="modal-title">Ajouter un indicateur</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Fermer" #closebutton>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Service</label>
+          <div class="col-sm-9">
+            <ng-select class="w-100" placeholder="Selectionnez un service" formControlName="service"
+                       name="service">
+              <ng-option *ngFor="let service of listeServices" [value]="service" (change)="onMaterialGroupChange($event)">
+                {{service.libelle}}</ng-option>
+            </ng-select>
+          </div>
+        </div>
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Libelle</label>
+          <div class="col-sm-9">
+            <input type="text" class="form-control" formControlName="libelle">
+          </div>
+        </div>
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Objectif</label>
+          <div class="col-sm-9">
+            <input type="text" class="form-control" formControlName="objectif">
+          </div>
+        </div>
+
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Axe</label>
+          <div class="col-sm-9">
+            <ng-select class="w-100" placeholder="Selectionnez un axe" formControlName="axe"
+                       name="axe">
+              <ng-option *ngFor="let num of [1, 2, 3, 4, 5]" [value]="num">
+                {{num}}</ng-option>
+            </ng-select>
+          </div>
+        </div>
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Type Calcul</label>
+          <div class="col-sm-9">
+            <ng-select class="w-100" placeholder="Selectionnez un type de calcul" formControlName="type_calcul"
+                       name="type_calcul">
+              <ng-option value="Pourcentage">Pourcentage</ng-option>
+              <ng-option value="Text">Texte</ng-option>
+            </ng-select>
+          </div>
+        </div>
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Valeur de Surveillance</label>
+          <div class="col-sm-9">
+            <input type="text" class="form-control" formControlName="valeurCible">
+          </div>
+        </div>
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Périodicite</label>
+          <div class="col-sm-9">
+            <ng-select class="w-100" placeholder="Selectionnez une périodicité de calcul" formControlName="periodicite"
+                       name="periodicite">
+              <ng-option value="Mensuel">Mensuel</ng-option>
+              <ng-option value="Trimestriel">Trimestriel</ng-option>
+              <ng-option value="Semestriel">Semestriel</ng-option>
+              <ng-option value="Annuelle">Annuelle</ng-option>
+            </ng-select>
+          </div>
+        </div>
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Formule de calcul</label>
+          <div class="col-sm-9">
+            <input type="text" class="form-control" formControlName="formule_calcul">
+          </div>
+        </div>
+        <div class="form-group row">
+          <label class="col-sm-3 col-form-label">Résponsable de calcul</label>
+          <div class="col-sm-9">
+            <input type="text" class="form-control" formControlName="responsable_calcul">
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-success" [disabled]="myFormAdd.invalid">Ajouter</button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+      </div>
+    </form>
+  </div>
+</div>

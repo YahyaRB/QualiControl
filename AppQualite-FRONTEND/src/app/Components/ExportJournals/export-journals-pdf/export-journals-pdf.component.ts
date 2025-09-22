@@ -1,0 +1,135 @@
+import { Component, OnInit, Output } from '@angular/core';
+import { ElementRef, ViewChild } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { ServService } from "../../../Services/serv.service";
+import { Iservice } from "../../../Services/Interfaces/iservice";
+import { JournalExportExcelService } from 'src/app/Services/journal-export-excel.service';
+import { JournalAmeliorationService } from 'src/app/Services/journal-amelioration.service';
+import { IImprovementJournal } from 'src/app/Services/Interfaces/iimprovementjournal';
+import { EventEmitter } from '@angular/core';
+import { NotificationService } from 'src/app/Services/notification.service';
+import { ExportJournalsPdfService } from 'src/app/Services/export-journals-pdf.service';
+import {ROLES_ADMIN, ROLES_ADMIN_QUALITE} from '../../../Roles';
+import {ROLES_UTILISATEUR} from "../../../Roles";
+import { RoleService } from 'src/app/Services/role.service';
+import { AuthService } from 'src/app/Auth/services/auth.service';
+@Component({
+  selector: 'app-export-journals-pdf',
+  templateUrl: './export-journals-pdf.component.html',
+  styleUrls: ['./export-journals-pdf.component.css']
+})
+export class ExportJournalsPdfComponent implements OnInit{
+    @ViewChild('closebutton', { static: false }) closebutton: ElementRef;
+@Output() deleteEffectue = new EventEmitter<void>();
+  myFormAdd: FormGroup;
+services: Iservice[] = [];
+  annees: number[] = [];
+  journals: IImprovementJournal[] = [];
+  allNonConformitiesSources: string[] = [];
+   currentUserServiceId: string;
+
+  constructor(private formBuilder: FormBuilder,
+    private servService: ServService,
+    private journalExportExcelService: JournalExportExcelService,
+    private journalAmeliorationService: JournalAmeliorationService,
+    private exportJouralPDF: ExportJournalsPdfService,
+    private roleService: RoleService,
+       private authService: AuthService,
+    private notifyService : NotificationService) {}
+
+      getFiltredServices(): any[] {
+    if(this.hasRoleGroup(this.ROLES_ADMIN_QUALITE)) {
+      return this.services;
+    }
+    if(this.hasRoleGroup(this.ROLES_UTILISATEUR)) {
+      this.services = this.services.filter(service => service.libelle === this.currentUserServiceId);
+      return this.services;
+     
+    }
+    return [];
+}
+    ngOnInit(): void {
+      const currentYear = new Date().getFullYear();
+    for (let y = currentYear; y >= 2000; y--) {
+      this.annees.push(y);
+    }
+
+    this.initForm();
+
+    this.servService.getAll().subscribe(data => {
+      this.services = data;
+    });
+        const currentUser = this.authService.getCurrentUser();
+  this.currentUserServiceId = currentUser?.service?.libelle;
+    }
+     private initForm() {
+    this.myFormAdd = this.formBuilder.group({
+      annee: [null, Validators.required],
+      service: [null, Validators.required]
+    });
+  }
+async exportPDF() {
+   const annee = this.myFormAdd.value.annee;
+    const serviceObj = this.myFormAdd.value.service;
+       if (!annee || !serviceObj?.libelle) {
+      console.error("⚠️ Année ou service manquant");
+      return;
+    }
+    const serviceName = serviceObj.libelle;
+    this.journalAmeliorationService.getAllNonConformitySource().subscribe({
+      next: (sources) => {
+        this.allNonConformitiesSources = sources;
+        console.log('📥 Sources de non-conformités récupérées :', this.allNonConformitiesSources);
+      },
+      error: (err) => {
+        this.notifyService.showError("Échec de la récupération des sources de non-conformités.", "Erreur");
+      }
+    });
+
+    this.journalAmeliorationService.getJournalByAnneAndService(annee, serviceName).subscribe({
+      next: async (data) => {
+        this.journals = data;
+        console.log('📥 Journaux reçus :', this.journals);
+
+        if (!data || data.length === 0) {
+          console.warn("Aucune donnée à exporter.");
+          return;
+        }
+        try {
+         await this.exportJouralPDF.exportSingleService(
+          this.journals,
+          serviceName,
+          annee
+         );
+         console.log('✅ Export Excel terminé avec succès');
+           this.notifyService.showSuccess("Les journaux d'amélioration ont été exportés avec succès.", "Exportation");
+            this.closebutton.nativeElement.click();
+        this.deleteEffectue.emit();
+          // 🔁 Réinitialiser les champs du formulaire après export
+        this.myFormAdd.reset();
+        } catch (error) {
+          console.error('❌ Erreur lors de l’export Excel :', error);
+          this.notifyService.showError(
+            "Échec de l'exportation des journaux. Veuillez réessayer.",
+  "Erreur"
+          );
+        }
+      },
+      error: (err) => {
+        console.error("❌ Erreur API :", err);
+      }
+    });
+ 
+}
+
+
+ hasRoleGroup(rolesToCheck: string[]): boolean {
+    return this.roleService.hasRoleGroup(rolesToCheck);
+  }
+
+  onMaterialGroupChange($event: Event) { }
+
+  onValueChangeService($event: any) { }
+   protected readonly ROLES_ADMIN_QUALITE = ROLES_ADMIN_QUALITE;
+        protected readonly ROLES_UTILISATEUR = ROLES_UTILISATEUR;
+}

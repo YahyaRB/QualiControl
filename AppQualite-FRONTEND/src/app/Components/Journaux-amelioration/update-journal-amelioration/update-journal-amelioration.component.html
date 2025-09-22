@@ -1,0 +1,123 @@
+
+ <div class="modal-dialog modal-lg" role="document">
+  <div class="modal-content">
+    <form [formGroup]="myFormUpdate" (ngSubmit)="onUpdate()">
+      <div class="modal-header">
+        <h5 class="modal-title">Modifier le journal d'amélioration</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Fermer" #closebutton>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="form-group col-md-6">
+              <label>ID</label>
+              <input type="text" class="form-control" [value]="journalSelected?.id" formControlName="idJournal" readonly>
+            </div>
+            <div class="form-group col-md-6">
+              <label>Action Number</label>
+              <input type="text" class="form-control" [value]="journalSelected?.actionNumber" formControlName="actionNumber" readonly>
+            </div>
+
+            <div class="form-group col-md-6">
+              <label>Année</label>
+              <ng-select class="w-100" formControlName="year" id="annee" name="annee" (change)="onSelectionChange()">
+                <ng-option *ngFor="let year of years" [value]="year">{{ year }}</ng-option>
+              </ng-select>
+            </div>
+            <div class="form-group col-md-6">
+              <label>Service</label>
+              <ng-select class="w-100" placeholder="Sélectionnez un service" formControlName="serviceLibelle"
+                         (change)="onValueChangeService($event)" name="service">
+                <ng-option *ngFor="let service of services" [value]="service.libelle">
+                  {{ service.libelle }}
+                </ng-option>
+              </ng-select>
+            </div>
+
+            <div class="form-group col-md-6">
+              <label>Source</label>
+              <ng-select class="w-100" placeholder="Sélectionnez une source de conformité" formControlName="source"
+                         name="source" (change)="onSelectionChange()">
+                <ng-option *ngFor="let source of allNonConformitySource" [value]="source">{{ source }}</ng-option>
+              </ng-select>
+            </div>
+            <div class="form-group col-md-6">
+              <label>Date de détection</label>
+              <input type="date" class="form-control" [value]="journalSelected?.detectionDate" formControlName="detectionDate">
+            </div>
+
+            <div class="form-group col-md-12">
+              <label>Description</label>
+              <input type="text" class="form-control" [value]="journalSelected?.description" formControlName="description">
+            </div>
+            <div class="form-group col-md-6">
+              <label>Cause/Conséquences</label>
+              <input type="text" class="form-control" [value]="journalSelected?.cause" formControlName="cause">
+            </div>
+
+            <div class="form-group col-md-6">
+              <label>Actions</label>
+              <input type="text" class="form-control" [value]="journalSelected?.actions" formControlName="actions">
+            </div>
+            <div class="form-group col-md-12">
+              <label>Type d'action</label>
+              <ng-select class="w-100" placeholder="Sélectionnez une type d'action" formControlName="actionType"
+                         name="actionType" (change)="onSelectionChange()">
+                <ng-option *ngFor="let actionType of allActionTypes" [value]="actionType">{{ actionType }}</ng-option>
+              </ng-select>
+            </div>
+            <div class="form-group col-md-6">
+              <label>Responsable</label>
+              <input type="text" class="form-control" [value]="journalSelected?.responsible" formControlName="responsible">
+            </div>
+
+            <div class="form-group col-md-6">
+              <label>Date prévue</label>
+              <input type="text" class="form-control" [value]="journalSelected?.plannedDate" formControlName="plannedDate">
+            </div>
+            <div class="form-group col-md-6">
+              <label>Date début</label>
+              <input type="text" class="form-control" [value]="journalSelected?.startDate" formControlName="startDate">
+            </div>
+
+            <div class="form-group col-md-6">
+              <label>Date fin</label>
+              <input type="text" class="form-control" [value]="journalSelected?.endDate" formControlName="endDate">
+            </div>
+            <!-- <div class="form-group col-md-6">
+              <label>Action efficace</label>
+              <input type="text" class="form-control" [value]="journalSelected?.effective" formControlName="effective">
+            </div> -->
+
+             <div class="form-group col-md-6">
+              <label>Action Efficace</label>
+              <ng-select class="w-100" placeholder="Sélectionnez Si action est efficace ou non" formControlName="effective"
+                         (change)="onValueChangeService($event)" name="actionEff">
+                <ng-option *ngFor="let isEffecace of actionEffecace" [value]="isEffecace">
+                  {{ isEffecace }}
+                </ng-option>
+              </ng-select>
+            </div>
+
+            <div class="form-group col-md-6">
+              <label>Déclenchement</label>
+              <input type="text" class="form-control" [value]="journalSelected?.triggeredAction" formControlName="triggeredAction">
+            </div>
+            <div class="form-group col-md-12">
+              <label>Nécessité de modifier</label>
+              <input type="text" class="form-control" [value]="journalSelected?.riskChange" formControlName="riskChange">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-success">Modifier</button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+      </div>
+    </form>
+  </div>
+</div>
