@@ -29,29 +29,29 @@ export class AddJournalAmeliorationComponent implements OnInit{
   services: Iservice[] = [];
     years: number[] = [];
   actionEfficace: string[] = ['OUI', 'NON']
-  
+
     constructor(
       private notifyService: NotificationService,
     private journalAmeliorationService: JournalAmeliorationService,
       private formBuilder: FormBuilder,
       private servService: ServService
-  
+
     ) {}
-  
+
     ngOnInit(): void {
       this.initmyForm();
       const currentYear = new Date().getFullYear();
       for (let year = currentYear; year >= 1950; year--) {
         this.years.push(year);
       }
-  
+
        this.journalAmeliorationService.getAllNonConformitySource().pipe(
     ).subscribe({
       next: (data) => {
         this.allNonConformitySource = data;
-       
+
         console.log('Non-conformity sources fetched successfully:', this.allNonConformitySource);
-       
+
       },
       error: (error) => {
         console.error('Error fetching non-conformity sources:', error);
@@ -61,9 +61,9 @@ export class AddJournalAmeliorationComponent implements OnInit{
     ).subscribe({
       next: (data) => {
         this.allActionTypes = data;
-       
+
         console.log('Action types fetched successfully:', this.allActionTypes);
-       
+
       },
       error: (error) => {
         console.error('Error fetching non-Action types :', error);
@@ -81,32 +81,32 @@ export class AddJournalAmeliorationComponent implements OnInit{
         this.notifyService.showError('Error fetching services', 'Error');
       }
     })
-   
+
     }
-  
-    private initmyForm() {
-      this.myFormAdd = this.formBuilder.group({
-        year: ['', Validators.required],
-        source:[[], Validators.required],
-        detectionDate: ['', Validators.required],
-        description: ['', Validators.required],
-        cause: ['', Validators.required],
-        actions: ['', Validators.required],
-        actionType: ['', Validators.required],
-        responsible: ['', Validators.required],
-        plannedDate: ['', Validators.required],
-        startDate: ['', Validators.required],
-        endDate: ['', Validators.required],
-        effective: ['', Validators.required],
-        triggeredAction: ['', Validators.required],
-        riskChange: ['', Validators.required],
-        serviceLibelle: ['', Validators.required],
-      });
-    }
-  
+
+  private initmyForm() {
+    this.myFormAdd = this.formBuilder.group({
+      year: [null, Validators.required],
+      source: [''],
+      detectionDate: [''],
+      description: [''],
+      cause: [''],
+      actions: [''],
+      actionType: [''],
+      responsible: [''],
+      plannedDate: [''],
+      startDate: [''],
+      endDate: [''],
+      effective: [''],
+      triggeredAction: [''],
+      riskChange: [''],
+      serviceLibelle: ['', Validators.required],
+    });
+  }
+
     onAddValeur(): void {
       if (this.myFormAdd.invalid) { return; }
-  
+
       const { year,source,detectionDate,description,cause,actions,actionType,responsible,plannedDate,startDate,endDate,triggeredAction,effective,  riskChange, serviceLibelle
  } = this.myFormAdd.value;
       const payload = {
@@ -126,17 +126,17 @@ export class AddJournalAmeliorationComponent implements OnInit{
         riskChange,
         serviceLibelle
       };
-  
+
       this.journalAmeliorationService.addJournalAmelioration(serviceLibelle,payload).pipe(
         take(1)
       ).subscribe({
   next: (response) => {
     this.notifyService.showSuccess('Journal ajoutée avec succès !', 'Ajout');
     this.initmyForm();
-    
+
       this.ajoutEffectue.emit();
       this.closebutton.nativeElement.click();
-    
+
   },
   error: (err) => {
     this.notifyService.showError('Erreur lors de l\'ajout', 'Erreur');
@@ -144,22 +144,22 @@ export class AddJournalAmeliorationComponent implements OnInit{
   }
 });
 console.log('Payload to be sent:', payload);
-  
-     
-    
+
+
+
     }
-  
- 
-   
-  
+
+
+
+
     onMaterialGroupChange($event: Event) {
-  
+
     }
-  
+
     onValueChangeService(newValue) {
       if(this.myFormAdd.value.service){
       }
-  
+
     }
     onSelectionChange(): void {
      const annee = this.myFormAdd.get('annee')?.value;
@@ -168,6 +168,6 @@ console.log('Payload to be sent:', payload);
      const action = this.myFormAdd.get('actionEff')?.value;
      const actionType = this.myFormAdd.get('actionType')?.value;
     }
-  
+
 
   }

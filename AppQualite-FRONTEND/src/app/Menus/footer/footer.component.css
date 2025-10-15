@@ -1,0 +1,16 @@
+.main-footer {
+  margin-left: 230px; /* Largeur de votre sidebar */
+  transition: margin-left 0.3s ease-in-out;
+}
+
+/* Pour les petits écrans */
+@media (max-width: 767px) {
+  .main-footer {
+    margin-left: 0;
+  }
+}
+
+/* Si la sidebar est réduite/collapsée */
+.sidebar-collapse .main-footer {
+  margin-left: 50px;
+}

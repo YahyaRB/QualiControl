@@ -43,20 +43,72 @@ public class ImprovementJournalMapper {
         journal.setId(dto.getId());
         journal.setActionNumber(dto.getActionNumber());
         journal.setYear(dto.getYear());
-        journal.setSource(NonConformitySource.valueOf(dto.getSource()));
-        journal.setDetectionDate(LocalDate.parse(dto.getDetectionDate()));
+
+        // Gestion sécurisée de la conversion source (String -> Enum)
+        if (dto.getSource() != null && !dto.getSource().trim().isEmpty()) {
+            try {
+                journal.setSource(NonConformitySource.valueOf(dto.getSource().trim()));
+            } catch (IllegalArgumentException e) {
+                System.err.println("⚠️ Valeur source invalide : " + dto.getSource());
+                journal.setSource(null);
+            }
+        }
+
+        // Gestion sécurisée des dates
+        if (dto.getDetectionDate() != null && !dto.getDetectionDate().trim().isEmpty()) {
+            try {
+                journal.setDetectionDate(LocalDate.parse(dto.getDetectionDate()));
+            } catch (Exception e) {
+                System.err.println("⚠️ Date de détection invalide : " + dto.getDetectionDate());
+            }
+        }
+
         journal.setDescription(dto.getDescription());
         journal.setCause(dto.getCause());
         journal.setActions(dto.getActions());
-        journal.setActionType(ActionType.valueOf(dto.getActionType()));
+
+        // Gestion sécurisée de actionType
+        if (dto.getActionType() != null && !dto.getActionType().trim().isEmpty()) {
+            try {
+                journal.setActionType(ActionType.valueOf(dto.getActionType().trim()));
+            } catch (IllegalArgumentException e) {
+                System.err.println("⚠️ Type d'action invalide : " + dto.getActionType());
+                journal.setActionType(null);
+            }
+        }
+
         journal.setResponsible(dto.getResponsible());
-        journal.setPlannedDate(LocalDate.parse(dto.getDetectionDate()));
-        journal.setStartDate(LocalDate.parse(dto.getStartDate()));
-        journal.setEndDate(LocalDate.parse(dto.getEndDate()));
+
+        // Correction : plannedDate doit utiliser dto.getPlannedDate() et non dto.getDetectionDate()
+        if (dto.getPlannedDate() != null && !dto.getPlannedDate().trim().isEmpty()) {
+            try {
+                journal.setPlannedDate(LocalDate.parse(dto.getPlannedDate()));
+            } catch (Exception e) {
+                System.err.println("⚠️ Date planifiée invalide : " + dto.getPlannedDate());
+            }
+        }
+
+        if (dto.getStartDate() != null && !dto.getStartDate().trim().isEmpty()) {
+            try {
+                journal.setStartDate(LocalDate.parse(dto.getStartDate()));
+            } catch (Exception e) {
+                System.err.println("⚠️ Date de début invalide : " + dto.getStartDate());
+            }
+        }
+
+        if (dto.getEndDate() != null && !dto.getEndDate().trim().isEmpty()) {
+            try {
+                journal.setEndDate(LocalDate.parse(dto.getEndDate()));
+            } catch (Exception e) {
+                System.err.println("⚠️ Date de fin invalide : " + dto.getEndDate());
+            }
+        }
+
         journal.setEffective(dto.getEffective());
         journal.setTriggeredAction(dto.getTriggeredAction());
         journal.setRiskChange(dto.getRiskChange());
         journal.setService(service);
+
         return journal;
     }
 }
